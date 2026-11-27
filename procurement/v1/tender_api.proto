@@ -45,6 +45,7 @@ message ListTendersRequest {
   string sort = 11;
   int32 page = 12;
   int32 page_size = 13;
+  optional string page_token = 14;
 }
 
 // ListTendersResponse is the stable frontend list envelope.
@@ -54,6 +55,7 @@ message ListTendersResponse {
   google.protobuf.Timestamp updated_at = 3;
   repeated SourceStatus sources = 4;
   google.protobuf.Timestamp now = 5;
+  optional string next_page_token = 6;
 }
 
 // SourceStatus reports source freshness without failing an otherwise successful list.
