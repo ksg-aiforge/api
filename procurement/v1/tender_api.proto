@@ -1,0 +1,70 @@
+syntax = "proto3";
+
+package procurement.v1;
+
+option go_package = "git.limits.run/ksg/ai_forge/backend/gen/procurement/v1;procurementv1";
+
+import "google/api/annotations.proto";
+import "google/protobuf/timestamp.proto";
+import "procurement/v1/tender.proto";
+
+// TenderAPI exposes the read-only tender API.
+service TenderAPI {
+  // Ping reports that the API process is ready to serve requests.
+  rpc Ping(PingRequest) returns (PingResponse) {
+    option (google.api.http) = {get: "/api/v1/ping"};
+  }
+  // ListTenders returns a filtered, sorted page of admission units.
+  rpc ListTenders(ListTendersRequest) returns (ListTendersResponse) {
+    option (google.api.http) = {get: "/api/v1/tenders"};
+  }
+  // GetTender returns the complete card for a public tender identifier.
+  rpc GetTender(GetTenderRequest) returns (GetTenderResponse) {
+    option (google.api.http) = {get: "/api/v1/tenders/{id}"};
+  }
+}
+
+// PingRequest has no parameters.
+message PingRequest {}
+
+// PingResponse contains the server clock.
+message PingResponse { google.protobuf.Timestamp now = 1; }
+
+// ListTendersRequest carries repeated filters and pagination.
+message ListTendersRequest {
+  string q = 1;
+  repeated string source = 2;
+  repeated string status = 3;
+  repeated string score = 4;
+  repeated string vendor = 5;
+  string deadline_from = 6;
+  string deadline_to = 7;
+  optional double nmc_min = 8;
+  optional double nmc_max = 9;
+  bool include_archived = 10;
+  string sort = 11;
+  int32 page = 12;
+  int32 page_size = 13;
+}
+
+// ListTendersResponse is the stable frontend list envelope.
+message ListTendersResponse {
+  repeated Tender items = 1;
+  int32 total = 2;
+  google.protobuf.Timestamp updated_at = 3;
+  repeated SourceStatus sources = 4;
+  google.protobuf.Timestamp now = 5;
+}
+
+// SourceStatus reports source freshness without failing an otherwise successful list.
+message SourceStatus {
+  string source = 1;
+  bool ok = 2;
+  optional string error = 3;
+}
+
+// GetTenderRequest identifies a public tender unit.
+message GetTenderRequest { string id = 1; }
+
+// GetTenderResponse wraps a strict detail and its server clock.
+message GetTenderResponse { TenderDetail tender = 1; }

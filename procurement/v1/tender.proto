@@ -1,0 +1,139 @@
+syntax = "proto3";
+
+package procurement.v1;
+
+option go_package = "git.limits.run/ksg/ai_forge/backend/gen/procurement/v1;procurementv1";
+
+import "google/protobuf/timestamp.proto";
+
+// The current eligibility verdict stored for a procurement admission unit.
+message Admission {
+  string state = 1;
+  string reason = 2;
+  repeated AdmissionCondition conditions = 3;
+  string evaluation_state = 4;
+}
+
+// One of the four saved admission checks.
+message AdmissionCondition {
+  string code = 1;
+  string verdict = 2;
+  string note = 3;
+}
+
+// One of the five queue scoring checks.
+message ScoreCondition {
+  string code = 1;
+  string verdict = 2;
+  string note = 3;
+}
+
+// Marketplace price information.
+message Nmc {
+  optional double amount_rub = 1;
+  string state = 2;
+  string vat = 3;
+}
+
+// Source listing that identifies a procurement externally.
+message Listing {
+  string source = 1;
+  string number = 2;
+  string url = 3;
+}
+
+// Customer displayed for an admission unit.
+message Customer {
+  string name = 1;
+  optional string inn = 2;
+  optional string region = 3;
+}
+
+// Payment terms parsed from a procurement card.
+message Payment {
+  string kind = 1;
+  optional int32 days = 2;
+  optional string basis = 3;
+}
+
+// List representation of one tender unit.
+message Tender {
+  string id = 1;
+  repeated Listing listings = 2;
+  string title = 3;
+  Customer customer = 4;
+  Nmc nmc = 5;
+  google.protobuf.Timestamp published_at = 6;
+  google.protobuf.Timestamp deadline_at = 7;
+  bool deadline_tz_verified = 8;
+  bool may_extend = 9;
+  string status = 10;
+  bool archived = 11;
+  Admission admission = 12;
+  optional int32 score = 13;
+  repeated ScoreCondition score_conditions = 14;
+  string score_explanation = 15;
+  Payment payment = 16;
+  optional string lot_number = 17;
+  string quote_prep = 18;
+  string recommendation = 19;
+  repeated string risks = 20;
+  repeated string vendors = 21;
+  optional string payment_terms = 22;
+  string contract_format = 23;
+  optional bool has_tech_spec = 24;
+  optional bool smb_only = 25;
+  optional bool simplified_submission = 26;
+  int32 comments_count = 27;
+  optional double offer_rub = 28;
+}
+
+// Full tender card currently has no mutable work-layer state in read-v1.
+message TenderDetail {
+  Tender tender = 1;
+  repeated TenderItem items = 2;
+  repeated TenderFile files = 3;
+  Proposal proposal = 4;
+  google.protobuf.Timestamp now = 5;
+}
+
+// Procurement item and optional catalog match.
+message TenderItem {
+  string name = 1;
+  double qty = 2;
+  string unit = 3;
+  CatalogMatch catalog_match = 4;
+}
+
+// Selected catalog product.
+message CatalogMatch {
+  string sku = 1;
+  string name = 2;
+  double price_rub = 3;
+}
+
+// Source attachment.
+message TenderFile {
+  string name = 1;
+  string url = 2;
+}
+
+// System proposal and an absent saved proposal in read-v1.
+message Proposal {
+  ProposalDraft system = 1;
+}
+
+// Proposal rows derived from matching.
+message ProposalDraft {
+  repeated ProposalRow rows = 1;
+}
+
+// A single proposal row.
+message ProposalRow {
+  string id = 1;
+  string sku = 2;
+  string name = 3;
+  double qty = 4;
+  double price_rub = 5;
+  int32 vat_rate = 6;
+}
