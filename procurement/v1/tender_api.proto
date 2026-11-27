@@ -51,7 +51,8 @@ message ListTendersRequest {
 // ListTendersResponse is the stable frontend list envelope.
 message ListTendersResponse {
   repeated Tender items = 1;
-  int32 total = 2;
+  // Deprecated: live list responses no longer provide a total count.
+  int32 total = 2 [deprecated = true];
   google.protobuf.Timestamp updated_at = 3;
   repeated SourceStatus sources = 4;
   google.protobuf.Timestamp now = 5;
