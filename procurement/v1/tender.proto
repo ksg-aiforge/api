@@ -69,23 +69,34 @@ message Tender {
   bool may_extend = 9;
   string status = 10;
   bool archived = 11;
-  Admission admission = 12;
-  optional int32 score = 13;
-  repeated ScoreCondition score_conditions = 14;
-  string score_explanation = 15;
-  Payment payment = 16;
-  optional string lot_number = 17;
-  string quote_prep = 18;
-  string recommendation = 19;
-  repeated string risks = 20;
-  repeated string vendors = 21;
-  optional string payment_terms = 22;
-  string contract_format = 23;
-  optional bool has_tech_spec = 24;
-  optional bool smb_only = 25;
-  optional bool simplified_submission = 26;
-  int32 comments_count = 27;
-  optional double offer_rub = 28;
+  Decision decision = 12;
+  Admission admission = 13;
+  optional int32 score = 14;
+  repeated ScoreCondition score_conditions = 15;
+  string score_explanation = 16;
+  Payment payment = 17;
+  optional string lot_number = 18;
+  optional int32 offer_validity_days = 19;
+  optional int32 required_delivery_days = 20;
+  string quote_prep = 21;
+  string recommendation = 22;
+  repeated string risks = 23;
+  repeated string vendors = 24;
+  optional string payment_terms = 25;
+  string contract_format = 26;
+  optional bool has_tech_spec = 27;
+  optional bool smb_only = 28;
+  optional bool simplified_submission = 29;
+  int32 comments_count = 30;
+  optional double offer_rub = 31;
+}
+
+// A manager decision or its immutable history item.
+message Decision {
+  string value = 1;
+  string reason = 2;
+  google.protobuf.Timestamp at = 3;
+  string by = 4;
 }
 
 // Full tender card currently has no mutable work-layer state in read-v1.
@@ -94,7 +105,9 @@ message TenderDetail {
   repeated TenderItem items = 2;
   repeated TenderFile files = 3;
   Proposal proposal = 4;
-  google.protobuf.Timestamp now = 5;
+  repeated FeedEntry comments = 5;
+  repeated Decision decision_history = 6;
+  google.protobuf.Timestamp now = 7;
 }
 
 // Procurement item and optional catalog match.
@@ -121,11 +134,21 @@ message TenderFile {
 // System proposal and an absent saved proposal in read-v1.
 message Proposal {
   ProposalDraft system = 1;
+  SavedProposal saved = 2;
 }
 
 // Proposal rows derived from matching.
 message ProposalDraft {
   repeated ProposalRow rows = 1;
+  optional string payment = 2;
+  optional string delivery_date = 3;
+  optional string valid_until = 4;
+}
+
+// A manager-saved proposal.
+message SavedProposal {
+  ProposalDraft proposal = 1;
+  google.protobuf.Timestamp saved_at = 2;
 }
 
 // A single proposal row.
@@ -136,4 +159,16 @@ message ProposalRow {
   double qty = 4;
   double price_rub = 5;
   int32 vat_rate = 6;
+}
+
+// A comment or status transition shown in a tender feed.
+message FeedEntry {
+  string id = 1;
+  string kind = 2;
+  string author_name = 3;
+  google.protobuf.Timestamp created_at = 4;
+  google.protobuf.Timestamp edited_at = 5;
+  string text = 6;
+  optional string from_status = 7;
+  optional string to_status = 8;
 }
