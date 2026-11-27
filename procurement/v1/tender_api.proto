@@ -19,7 +19,7 @@ service TenderAPI {
     option (google.api.http) = {get: "/api/v1/tenders"};
   }
   // GetTender returns the complete card for a public tender identifier.
-  rpc GetTender(GetTenderRequest) returns (GetTenderResponse) {
+  rpc GetTender(GetTenderRequest) returns (TenderDetail) {
     option (google.api.http) = {get: "/api/v1/tenders/{id}"};
   }
 }
@@ -65,6 +65,3 @@ message SourceStatus {
 
 // GetTenderRequest identifies a public tender unit.
 message GetTenderRequest { string id = 1; }
-
-// GetTenderResponse wraps a strict detail and its server clock.
-message GetTenderResponse { TenderDetail tender = 1; }
