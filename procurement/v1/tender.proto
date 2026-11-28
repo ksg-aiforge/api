@@ -164,6 +164,11 @@ message ProposalRow {
   double qty = 4;
   double price_rub = 5;
   int32 vat_rate = 6;
+  // True when the row carries customer conditions that the catalog could not prove;
+  // a manager must check them before the proposal is sent.
+  bool manual_check = 7;
+  // Text of the manual-check note, present only when manual_check is true.
+  optional string manual_check_note = 8;
 }
 
 // A comment or status transition shown in a tender feed.
