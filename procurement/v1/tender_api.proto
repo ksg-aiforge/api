@@ -18,6 +18,10 @@ service TenderAPI {
   rpc ListTenders(ListTendersRequest) returns (ListTendersResponse) {
     option (google.api.http) = {get: "/api/v1/tenders"};
   }
+  // CountTenders returns the exact number of admission units matching the filters.
+  rpc CountTenders(CountTendersRequest) returns (CountTendersResponse) {
+    option (google.api.http) = {get: "/api/v1/tenders/count"};
+  }
   // GetTender returns the complete card for a public tender identifier.
   rpc GetTender(GetTenderRequest) returns (TenderDetail) {
     option (google.api.http) = {get: "/api/v1/tenders/{id}"};
@@ -58,6 +62,23 @@ message ListTendersRequest {
   int32 page_size = 13;
   optional string page_token = 14;
 }
+
+// CountTendersRequest carries only filters shared with the tender list.
+message CountTendersRequest {
+  string q = 1;
+  repeated string source = 2;
+  repeated string status = 3;
+  repeated string score = 4;
+  repeated string vendor = 5;
+  string deadline_from = 6;
+  string deadline_to = 7;
+  optional double nmc_min = 8;
+  optional double nmc_max = 9;
+  bool include_archived = 10;
+}
+
+// CountTendersResponse contains the exact filtered tender count.
+message CountTendersResponse { int32 total = 1; }
 
 // ListTendersResponse is the stable frontend list envelope.
 message ListTendersResponse {
