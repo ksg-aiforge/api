@@ -90,7 +90,7 @@ message Tender {
   int32 comments_count = 30;
   optional double offer_rub = 31;
   // Current catalog coverage: found, not_found, review, or not_calculated.
-  string product_state = 32;
+  optional string product_state = 32;
 }
 
 // A manager decision or its immutable history item.
