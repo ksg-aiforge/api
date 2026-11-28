@@ -89,6 +89,8 @@ message Tender {
   optional bool simplified_submission = 29;
   int32 comments_count = 30;
   optional double offer_rub = 31;
+  // Current catalog coverage: found, not_found, review, or not_calculated.
+  optional string product_state = 32;
 }
 
 // A manager decision or its immutable history item.
