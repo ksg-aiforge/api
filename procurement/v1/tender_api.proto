@@ -18,13 +18,13 @@ service TenderAPI {
   rpc ListTenders(ListTendersRequest) returns (ListTendersResponse) {
     option (google.api.http) = {get: "/api/v1/tenders"};
   }
-  // CountTenders returns the exact number of admission units matching the filters.
-  rpc CountTenders(CountTendersRequest) returns (CountTendersResponse) {
-    option (google.api.http) = {get: "/api/v1/tenders/count"};
-  }
   // GetTender returns the complete card for a public tender identifier.
   rpc GetTender(GetTenderRequest) returns (TenderDetail) {
     option (google.api.http) = {get: "/api/v1/tenders/{id}"};
+  }
+  // CountTenders returns the exact number of admission units matching the filters.
+  rpc CountTenders(CountTendersRequest) returns (CountTendersResponse) {
+    option (google.api.http) = {get: "/api/v1/tenders/count"};
   }
   // ListComments returns the tender's comments in chronological order.
   rpc ListComments(ListCommentsRequest) returns (ListCommentsResponse) {
