@@ -63,6 +63,8 @@ message ListTendersRequest {
   optional string page_token = 14;
   // Hide only tenders whose current catalog matching found no products.
   bool hide_unmatched_products = 15;
+  // Includes lots whose software subject remains unconfirmed.
+  bool include_unconfirmed_software = 16;
 }
 
 // CountTendersRequest carries only filters shared with the tender list.
@@ -79,6 +81,8 @@ message CountTendersRequest {
   bool include_archived = 10;
   // Applies the same filter as ListTendersRequest.
   bool hide_unmatched_products = 11;
+  // Applies the same software filter as ListTendersRequest.
+  bool include_unconfirmed_software = 12;
 }
 
 // CountTendersResponse contains the exact filtered tender count.
