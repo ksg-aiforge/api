@@ -129,6 +129,11 @@ message CatalogMatch {
 message TenderFile {
   string name = 1;
   string url = 2;
+  string id = 3;
+  optional string preview_url = 4;
+  optional string original_url = 5;
+  // pending, ready, or unavailable.
+  optional string preview_state = 6;
 }
 
 // System proposal and an absent saved proposal in read-v1.
