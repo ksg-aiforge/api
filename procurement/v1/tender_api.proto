@@ -8,7 +8,7 @@ import "google/api/annotations.proto";
 import "google/protobuf/timestamp.proto";
 import "procurement/v1/tender.proto";
 
-// TenderAPI exposes the read-only tender API.
+// TenderAPI serves tender reads and manager comments.
 service TenderAPI {
   // Ping reports that the API process is ready to serve requests.
   rpc Ping(PingRequest) returns (PingResponse) {
@@ -21,6 +21,17 @@ service TenderAPI {
   // GetTender returns the complete card for a public tender identifier.
   rpc GetTender(GetTenderRequest) returns (TenderDetail) {
     option (google.api.http) = {get: "/api/v1/tenders/{id}"};
+  }
+  // ListComments returns the tender's comments in chronological order.
+  rpc ListComments(ListCommentsRequest) returns (ListCommentsResponse) {
+    option (google.api.http) = {get: "/api/v1/tenders/{id}/comments"};
+  }
+  // AddComment saves a manager comment and returns the updated tender card.
+  rpc AddComment(AddCommentRequest) returns (TenderDetail) {
+    option (google.api.http) = {
+      post: "/api/v1/tenders/{id}/comments"
+      body: "*"
+    };
   }
 }
 
@@ -68,3 +79,15 @@ message SourceStatus {
 
 // GetTenderRequest identifies a public tender unit.
 message GetTenderRequest { string id = 1; }
+
+// ListCommentsRequest identifies the public tender unit whose comments to list.
+message ListCommentsRequest { string id = 1; }
+
+// ListCommentsResponse contains the tender's comments, oldest first.
+message ListCommentsResponse { repeated FeedEntry items = 1; }
+
+// AddCommentRequest carries the text of a new comment for a public tender unit.
+message AddCommentRequest {
+  string id = 1;
+  string text = 2;
+}
